@@ -1,0 +1,439 @@
+import BaseListener from '../../../../lib/custom/listeners/BaseListener.js'
+
+import StubRuleContext from '../../../stubs/StubRuleContext.js'
+
+describe('BaseListener', () => {
+  describe('constructor', () => {
+    describe('should keep property', () => {
+      describe('#meta', () => {
+        const cases = [
+          { tally: { messages: { unexpected: 'Unexpected 001.' } } },
+          { tally: { messages: { unexpected: 'Unexpected 002.' } } },
+        ]
+
+        test.each(cases)('meta.messages.unexpected: $tally.messages.unexpected', ({ tally }) => {
+          const envelope = {
+            meta: tally,
+            context: StubRuleContext.create(),
+          }
+          const received = new BaseListener(envelope)
+
+          expect(received)
+            .toHaveProperty('meta', tally)
+        })
+      })
+
+      describe('#context', () => {
+        const cases = [
+          { tally: StubRuleContext.create({ filename: '/stub/cwd/lib/filename-0001.js' }) },
+          { tally: StubRuleContext.create({ filename: '/stub/cwd/lib/filename-0002.js' }) },
+        ]
+
+        test.each(cases)('context.filename: $tally.filename', ({ tally }) => {
+          const envelope = {
+            meta: {},
+            context: tally,
+          }
+          const received = new BaseListener(envelope)
+
+          expect(received)
+            .toHaveProperty('context', tally)
+        })
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
+  describe('.create()', () => {
+    describe('should be an instance of own class', () => {
+      const AlphaListener = class extends BaseListener {}
+      const BetaListener = class extends BaseListener {}
+
+      const cases = [
+        { tally: { ListenerCtor: BaseListener } },
+        { tally: { ListenerCtor: AlphaListener } },
+        { tally: { ListenerCtor: BetaListener } },
+      ]
+
+      describe.each(cases)('ListenerCtor: $tally.ListenerCtor.name', ({ tally }) => {
+        const envelopeCases = [
+          {
+            envelope: {
+              meta: { messages: { unexpected: 'Unexpected 001.' } },
+              context: StubRuleContext.create({
+                filename: '/stub/cwd/lib/filename-0001.js',
+              }),
+            },
+          },
+          {
+            envelope: {
+              meta: { messages: { unexpected: 'Unexpected 002.' } },
+              context: StubRuleContext.create({
+                filename: '/stub/cwd/lib/filename-0002.js',
+              }),
+            },
+          },
+        ]
+
+        test.each(envelopeCases)('context.filename: $envelope.context.filename', ({ envelope }) => {
+          const received = tally.ListenerCtor.create(envelope)
+
+          expect(received)
+            .toBeInstanceOf(tally.ListenerCtor)
+        })
+      })
+    })
+
+    describe('should call constructor', () => {
+      const cases = [
+        {
+          tally: {
+            meta: { messages: { unexpected: 'Unexpected 001.' } },
+            context: StubRuleContext.create({
+              filename: '/stub/cwd/lib/filename-0001.js',
+            }),
+          },
+        },
+        {
+          tally: {
+            meta: { messages: { unexpected: 'Unexpected 002.' } },
+            context: StubRuleContext.create({
+              filename: '/stub/cwd/lib/filename-0002.js',
+            }),
+          },
+        },
+      ]
+
+      test.each(cases)('context.filename: $tally.context.filename', ({ tally }) => {
+        const SpyClass = constructorSpy.spyOn(BaseListener)
+
+        SpyClass.create(tally)
+
+        expect(SpyClass.__spy__)
+          .toHaveBeenCalledWith(tally)
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
+  describe('.get:selector', () => {
+    describe('when not inherited', () => {
+      const AlphaListener = class extends BaseListener {}
+      const BetaListener = class extends BaseListener {}
+
+      const cases = [
+        {
+          input: { ListenerCtor: BaseListener },
+          expected: 'BaseListener.get:selector must be inherited',
+        },
+        {
+          input: { ListenerCtor: AlphaListener },
+          expected: 'AlphaListener.get:selector must be inherited',
+        },
+        {
+          input: { ListenerCtor: BetaListener },
+          expected: 'BetaListener.get:selector must be inherited',
+        },
+      ]
+
+      test.each(cases)('ListenerCtor: $input.ListenerCtor.name', ({ input, expected }) => {
+        expect(() => input.ListenerCtor.selector)
+          .toThrow(expected)
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
+  describe('#get:Ctor', () => {
+    describe('should be own constructor', () => {
+      const AlphaListener = class extends BaseListener {}
+      const BetaListener = class extends BaseListener {}
+
+      const cases = [
+        { tally: { ListenerCtor: BaseListener } },
+        { tally: { ListenerCtor: AlphaListener } },
+        { tally: { ListenerCtor: BetaListener } },
+      ]
+
+      describe.each(cases)('ListenerCtor: $tally.ListenerCtor.name', ({ tally }) => {
+        const envelopeCases = [
+          {
+            envelope: {
+              meta: { messages: { unexpected: 'Unexpected 001.' } },
+              context: StubRuleContext.create({
+                filename: '/stub/cwd/lib/filename-0001.js',
+              }),
+            },
+          },
+          {
+            envelope: {
+              meta: { messages: { unexpected: 'Unexpected 002.' } },
+              context: StubRuleContext.create({
+                filename: '/stub/cwd/lib/filename-0002.js',
+              }),
+            },
+          },
+        ]
+
+        test.each(envelopeCases)('context.filename: $envelope.context.filename', ({ envelope }) => {
+          const listener = new tally.ListenerCtor(envelope)
+
+          const received = listener.Ctor
+
+          expect(received)
+            .toBe(tally.ListenerCtor) // same reference
+        })
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
+  describe('#buildListenerEntry()', () => {
+    describe('when .get:selector is not inherited', () => {
+      describe('should throw error', () => {
+        const AlphaListener = class extends BaseListener {}
+        const BetaListener = class extends BaseListener {}
+
+        const cases = [
+          {
+            input: { ListenerCtor: BaseListener },
+            expected: 'BaseListener.get:selector must be inherited',
+          },
+          {
+            input: { ListenerCtor: AlphaListener },
+            expected: 'AlphaListener.get:selector must be inherited',
+          },
+          {
+            input: { ListenerCtor: BetaListener },
+            expected: 'BetaListener.get:selector must be inherited',
+          },
+        ]
+
+        describe.each(cases)('ListenerCtor: $input.ListenerCtor.name', ({ input, expected }) => {
+          const CtorEnvelopeCases = [
+            {
+              CtorEnvelope: {
+                meta: { messages: { unexpected: 'Unexpected 001.' } },
+                context: StubRuleContext.create({ filename: '/stub/cwd/lib/filename-0001.js' }),
+              },
+            },
+            {
+              CtorEnvelope: {
+                meta: { messages: { unexpected: 'Unexpected 002.' } },
+                context: StubRuleContext.create({ filename: '/stub/cwd/lib/filename-0002.js' }),
+              },
+            },
+          ]
+
+          test.each(CtorEnvelopeCases)('context.filename: $CtorEnvelope.context.filename', ({ CtorEnvelope }) => {
+            const listener = new input.ListenerCtor(CtorEnvelope)
+
+            expect(() => listener.buildListenerEntry())
+              .toThrow(expected)
+          })
+        })
+      })
+    })
+
+    describe('when .get:selector is inherited', () => {
+      describe('should be the entry', () => {
+        const cases = [
+          {
+            override: { selector: 'CallExpression' },
+            expected: [
+              'CallExpression',
+              expect.any(Function),
+            ],
+          },
+          {
+            override: { selector: 'MemberExpression' },
+            expected: [
+              'MemberExpression',
+              expect.any(Function),
+            ],
+          },
+        ]
+
+        describe.each(cases)('selector: $override.selector', ({ override, expected }) => {
+          const CtorEnvelopeCases = [
+            {
+              CtorEnvelope: {
+                meta: { messages: { unexpected: 'Unexpected 001.' } },
+                context: StubRuleContext.create({ filename: '/stub/cwd/lib/filename-0001.js' }),
+              },
+            },
+            {
+              CtorEnvelope: {
+                meta: { messages: { unexpected: 'Unexpected 002.' } },
+                context: StubRuleContext.create({ filename: '/stub/cwd/lib/filename-0002.js' }),
+              },
+            },
+          ]
+
+          test.each(CtorEnvelopeCases)('context.filename: $CtorEnvelope.context.filename', ({ CtorEnvelope }) => {
+            jest.spyOn(BaseListener, 'selector', 'get')
+              .mockReturnValue(override.selector)
+
+            const listener = new BaseListener(CtorEnvelope)
+
+            const received = listener.buildListenerEntry()
+
+            expect(received)
+              .toStrictEqual(expected)
+          })
+        })
+      })
+
+      describe('should call #reportLint()', () => {
+        /** @type {Parameters<BaseListener['reportLint']>[0]['node']} */
+        const alphaNode = {
+          type: 'Identifier',
+          name: 'alpha',
+        }
+
+        /** @type {Parameters<BaseListener['reportLint']>[0]['node']} */
+        const betaNode = {
+          type: 'Identifier',
+          name: 'beta',
+        }
+
+        const cases = [
+          {
+            override: { selector: 'CallExpression' },
+            input: {
+              meta: { messages: { unexpected: 'Unexpected 001.' } },
+              context: StubRuleContext.create({ filename: '/stub/cwd/lib/filename-0001.js' }),
+            },
+          },
+          {
+            override: { selector: 'MemberExpression' },
+            input: {
+              meta: { messages: { unexpected: 'Unexpected 002.' } },
+              context: StubRuleContext.create({ filename: '/stub/cwd/lib/filename-0002.js' }),
+            },
+          },
+        ]
+
+        describe.each(cases)('selector: $override.selector', ({ override, input }) => {
+          const nodeCases = [
+            {
+              node: alphaNode,
+              expected: { node: alphaNode },
+            },
+            {
+              node: betaNode,
+              expected: { node: betaNode },
+            },
+          ]
+
+          test.each(nodeCases)('name: $node.name', ({ node, expected }) => {
+            jest.spyOn(BaseListener, 'selector', 'get')
+              .mockReturnValue(override.selector)
+
+            const listener = new BaseListener(input)
+
+            const reportLintSpy = jest.spyOn(listener, 'reportLint')
+              .mockImplementation(() => {})
+
+            const [
+              ,
+              handler,
+            ] = listener.buildListenerEntry()
+
+            handler(node)
+
+            expect(reportLintSpy)
+              .toHaveBeenCalledWith(expected)
+          })
+        })
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
+  describe('#reportLint()', () => {
+    describe('when not inherited', () => {
+      const AlphaListener = class extends BaseListener {}
+      const BetaListener = class extends BaseListener {}
+
+      const cases = [
+        {
+          input: { ListenerCtor: BaseListener },
+          expected: 'BaseListener#reportLint() must be inherited',
+        },
+        {
+          input: { ListenerCtor: AlphaListener },
+          expected: 'AlphaListener#reportLint() must be inherited',
+        },
+        {
+          input: { ListenerCtor: BetaListener },
+          expected: 'BetaListener#reportLint() must be inherited',
+        },
+      ]
+
+      describe.each(cases)('ListenerCtor: $input.ListenerCtor.name', ({ input, expected }) => {
+        /**
+         * @type {Array<{
+         *   CtorEnvelope: ConstructorParameters<typeof BaseListener>[0]
+         * }>}
+         */
+        const CtorEnvelopeCases = [
+          {
+            CtorEnvelope: {
+              meta: { messages: { unexpected: 'Unexpected 001.' } },
+              context: StubRuleContext.create({
+                filename: '/stub/cwd/lib/filename-0001.js',
+              }),
+            },
+          },
+          {
+            CtorEnvelope: {
+              meta: { messages: { unexpected: 'Unexpected 002.' } },
+              context: StubRuleContext.create({
+                filename: '/stub/cwd/lib/filename-0002.js',
+              }),
+            },
+          },
+        ]
+
+        describe.each(CtorEnvelopeCases)('context.filename: $CtorEnvelope.context.filename', ({ CtorEnvelope }) => {
+          /**
+           * @type {Array<{
+           *   node: Parameters<BaseListener['reportLint']>[0]['node']
+           * }>}
+           */
+          const nodeCases = [
+            {
+              node: {
+                type: 'Identifier',
+                name: 'alpha',
+              },
+            },
+            {
+              node: {
+                type: 'Identifier',
+                name: 'beta',
+              },
+            },
+          ]
+
+          test.each(nodeCases)('node.name: $node.name', ({ node }) => {
+            const listener = new input.ListenerCtor(CtorEnvelope)
+
+            const envelope = {
+              node,
+            }
+
+            expect(() => listener.reportLint(envelope))
+              .toThrow(expected)
+          })
+        })
+      })
+    })
+  })
+})
