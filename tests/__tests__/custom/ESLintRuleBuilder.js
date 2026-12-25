@@ -1332,13 +1332,13 @@ describe('ESLintRuleBuilder', () => {
         }
       }
 
-      /** @type {Parameters<BaseListener['reportLint']>[0]['node']} */
+      /** @type {ESLintType.Node} */
       const alphaNode = {
         type: 'Identifier',
         name: 'alpha',
       }
 
-      /** @type {Parameters<BaseListener['reportLint']>[0]['node']} */
+      /** @type {ESLintType.Node} */
       const betaNode = {
         type: 'Identifier',
         name: 'beta',

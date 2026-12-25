@@ -59,7 +59,7 @@ export default class StubRuleContext {
    *   filename?: string
    *   physicalFilename?: string
    * }} [params] - Parameters of factory method.
-   * @returns {Rule.RuleContext} Stub of the context.
+   * @returns {ESLintType.RuleContext} Stub of the context.
    * @public
    */
   static create ({
@@ -93,7 +93,7 @@ export default class StubRuleContext {
   /**
    * Report a violation. It does nothing.
    *
-   * @param {Rule.ReportDescriptor} violation - Violation to report.
+   * @param {ESLintType.ReportDescriptor} violation - Violation to report.
    * @returns {void}
    * @public
    */
@@ -101,9 +101,3 @@ export default class StubRuleContext {
     // Does nothing. A spy watches the call.
   }
 }
-
-/**
- * @import {
- *   Rule,
- * } from 'eslint'
- */
