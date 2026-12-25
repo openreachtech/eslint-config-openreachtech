@@ -1,13 +1,26 @@
 import {
-  jest as jestGlobal,
+  jest as jestCore,
 } from '@jest/globals'
+
+import {
+  ConstructorSpy,
+} from '@openreachtech/jest-constructor-spy'
+
+import {
+  setupExpectEach,
+} from '@openreachtech/jest-expect-each'
+
+setupExpectEach()
 
 /*
  * Set global variables.
  *
  * `jest` is not a global in native ES modules, which this package's tests are.
  */
-globalThis.jest = jestGlobal
+globalThis.jest = jestCore
+globalThis.constructorSpy = ConstructorSpy.create({
+  jest: jestCore,
+})
 
 /*
  * Set global hooks.
