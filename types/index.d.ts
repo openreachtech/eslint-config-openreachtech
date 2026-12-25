@@ -2,6 +2,8 @@ import {
   Linter,
 } from 'eslint'
 
+import './eslint-type.d.ts'
+
 export const coreConfig: Linter.FlatConfig
 
 export const eslintCommentsPluginConfig: Linter.FlatConfig
