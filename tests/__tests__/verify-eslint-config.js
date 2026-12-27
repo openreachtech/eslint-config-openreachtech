@@ -45,6 +45,9 @@ const messageHash = {
   '@ort/jest/require-top-level-describe': {
     ClassName: "Top-level describe\\(\\) name 'OtherClass' does not match the class name",
   },
+  '@ort/jest/require-member-describe': {
+    MarkOnlyName: "2nd-level describe\\(\\) name '#' is not a member notation",
+  },
 }
 
 describe('verify ESLint config', () => {
