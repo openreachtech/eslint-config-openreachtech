@@ -1731,7 +1731,7 @@ describe('ESLintRuleBuilder', () => {
         reportLint ({
           node,
         }) {
-          this.context.report({
+          this.invokeReport({
             node,
             message: `Reported by ${this.Ctor.name}.`,
           })
