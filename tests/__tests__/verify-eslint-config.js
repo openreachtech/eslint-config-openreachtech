@@ -48,6 +48,7 @@ const messageHash = {
   '@ort/jest/require-member-describe': {
     MarkOnlyName: "2nd-level describe\\(\\) name '#' is not a member notation",
     UnclosedParentheses: "2nd-level describe\\(\\) name '#methodName\\(' is not a member notation",
+    UnopenedParentheses: "2nd-level describe\\(\\) name '#methodName\\)' is not a member notation",
   },
 }
 
