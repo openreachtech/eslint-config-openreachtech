@@ -252,6 +252,36 @@ describe('BaseListener', () => {
 })
 
 describe('BaseListener', () => {
+  describe('#get:cwd', () => {
+    describe('should be cwd of the context', () => {
+      const cases = [
+        {
+          input: { cwd: '/stub/cwd-0001' },
+          expected: '/stub/cwd-0001',
+        },
+        {
+          input: { cwd: '/stub/cwd-0002' },
+          expected: '/stub/cwd-0002',
+        },
+      ]
+
+      test.each(cases)('cwd: $input.cwd', ({ input, expected }) => {
+        const envelope = {
+          meta: {}, // Neutral value. The getter reads only the context
+          context: StubRuleContext.create(input),
+        }
+        const listener = BaseListener.create(envelope)
+
+        const received = listener.cwd
+
+        expect(received)
+          .toBe(expected)
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
   describe('#buildListenerEntry()', () => {
     describe('when .get:selector is not inherited', () => {
       describe('should throw error', () => {
