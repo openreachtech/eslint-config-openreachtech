@@ -381,6 +381,39 @@ describe('BaseListener', () => {
 })
 
 describe('BaseListener', () => {
+  describe('#get:languageOptions', () => {
+    describe('should be languageOptions of the context', () => {
+      const alphaLanguageOptions = { ecmaVersion: 2022 }
+      const betaLanguageOptions = { ecmaVersion: 2024 }
+
+      const cases = [
+        {
+          input: { languageOptions: alphaLanguageOptions },
+          expected: alphaLanguageOptions,
+        },
+        {
+          input: { languageOptions: betaLanguageOptions },
+          expected: betaLanguageOptions,
+        },
+      ]
+
+      test.each(cases)('languageOptions.ecmaVersion: $input.languageOptions.ecmaVersion', ({ input, expected }) => {
+        const envelope = {
+          meta: {}, // Neutral value. The getter reads only the context
+          context: StubRuleContext.create(input),
+        }
+        const listener = BaseListener.create(envelope)
+
+        const received = listener.languageOptions
+
+        expect(received)
+          .toBe(expected)
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
   describe('#buildListenerEntry()', () => {
     describe('when .get:selector is not inherited', () => {
       describe('should throw error', () => {
