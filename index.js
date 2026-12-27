@@ -10,4 +10,11 @@ export { default as stylisticPluginConfig } from './lib/configurations/plugins/s
 
 export { default as coreRuleOptionHash } from './lib/configurations/core-rule-option-hash.js'
 
+/**
+ * For custom rules.
+ */
+export { default as BaseListener } from './lib/custom/listeners/BaseListener.js'
+export { default as ESLintPluginBuilder } from './lib/custom/ESLintPluginBuilder.js'
+export { default as ESLintRuleBuilder } from './lib/custom/ESLintRuleBuilder.js'
+
 export default configAll
