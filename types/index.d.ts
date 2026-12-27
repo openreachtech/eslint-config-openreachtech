@@ -2,6 +2,8 @@ import {
   Linter,
 } from 'eslint'
 
+import './eslint-type.d.ts'
+
 export const coreConfig: Linter.FlatConfig
 
 export const eslintCommentsPluginConfig: Linter.FlatConfig
@@ -37,6 +39,10 @@ export const coreRuleOptionHash: {
     allow: Array<string>
   }
 }
+
+export { default as BaseListener } from '../lib/custom/listeners/BaseListener.js'
+export { default as ESLintPluginBuilder } from '../lib/custom/ESLintPluginBuilder.js'
+export { default as ESLintRuleBuilder } from '../lib/custom/ESLintRuleBuilder.js'
 
 declare const configurations: Array<Linter.FlatConfig>
 
