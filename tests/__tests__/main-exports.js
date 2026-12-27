@@ -11,6 +11,8 @@ import {
   coreRuleOptionHash,
 } from '../../index.js'
 
+import * as mainExports from '../../index.js'
+
 import configAll from '../../lib/eslint.config.js'
 
 import expectedCoreConfig from '../../lib/configurations/core.js'
@@ -22,6 +24,10 @@ import expectedOpenreachtechConfig from '../../lib/configurations/plugins/openre
 import expectedStylisticConfig from '../../lib/configurations/plugins/stylistic.js'
 
 import expectedCoreRuleOptionHash from '../../lib/configurations/core-rule-option-hash.js'
+
+import { default as BaseListenerActual } from '../../lib/custom/listeners/BaseListener.js'
+import { default as ESLintPluginBuilderActual } from '../../lib/custom/ESLintPluginBuilder.js'
+import { default as ESLintRuleBuilderActual } from '../../lib/custom/ESLintRuleBuilder.js'
 
 describe('main exports', () => {
   describe('export default', () => {
@@ -77,6 +83,45 @@ describe('main exports', () => {
     test('should export the core rule option hash', () => {
       expect(expectedCoreRuleOptionHash)
         .toBe(coreRuleOptionHash)
+    })
+  })
+})
+
+describe('main exports', () => {
+  describe('export modules of custom rules', () => {
+    /**
+     * @type {Array<{
+     *   input: keyof typeof mainExports
+     *   expected: (typeof mainExports)[keyof typeof mainExports]
+     * }>}
+     */
+    const cases = [
+      { input: 'BaseListener', expected: BaseListenerActual },
+      { input: 'ESLintPluginBuilder', expected: ESLintPluginBuilderActual },
+      { input: 'ESLintRuleBuilder', expected: ESLintRuleBuilderActual },
+    ]
+
+    test.each(cases)('as $input', ({ input, expected }) => {
+      const received = mainExports[input]
+
+      expect(received)
+        .toBe(expected) // same reference
+    })
+  })
+})
+
+/*
+ * NOTE: The count is what catches an export added to index.js and
+ * never listed in this file. Without it a new export ships uncovered,
+ * and the cases that remain all still pass.
+ */
+describe('main exports', () => {
+  describe('should hold no export this file does not list', () => {
+    test('when every export is counted', () => {
+      const received = Object.keys(mainExports)
+
+      expect(received)
+        .toHaveLength(11)
     })
   })
 })
