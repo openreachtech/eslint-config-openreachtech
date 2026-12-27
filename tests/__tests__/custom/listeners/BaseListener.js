@@ -192,6 +192,36 @@ describe('BaseListener', () => {
 })
 
 describe('BaseListener', () => {
+  describe('#get:filename', () => {
+    describe('should be filename of the context', () => {
+      const cases = [
+        {
+          input: { filename: '/stub/cwd/lib/filename-0001.js' },
+          expected: '/stub/cwd/lib/filename-0001.js',
+        },
+        {
+          input: { filename: '/stub/cwd/lib/filename-0002.js' },
+          expected: '/stub/cwd/lib/filename-0002.js',
+        },
+      ]
+
+      test.each(cases)('filename: $input.filename', ({ input, expected }) => {
+        const envelope = {
+          meta: {}, // Neutral value. The getter reads only the context
+          context: StubRuleContext.create(input),
+        }
+        const listener = BaseListener.create(envelope)
+
+        const received = listener.filename
+
+        expect(received)
+          .toBe(expected)
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
   describe('#buildListenerEntry()', () => {
     describe('when .get:selector is not inherited', () => {
       describe('should throw error', () => {
