@@ -45,6 +45,19 @@ const messageHash = {
   '@ort/jest/require-top-level-describe': {
     ClassName: "Top-level describe\\(\\) name 'OtherClass' does not match the class name",
   },
+  '@ort/jest/require-member-describe': {
+    MarkOnlyName: "2nd-level describe\\(\\) name '#' is not a member notation",
+    ReceiveredGetterName: "2nd-level describe\\(\\) name 'Account#get:getterName' is not a member notation",
+    ReceiveredMethodName: "2nd-level describe\\(\\) name 'Account#methodName\\(\\)' is not a member notation",
+    ReceiveredPropertyName: "2nd-level describe\\(\\) name 'Account#propertyName' is not a member notation",
+    ReceiveredSetterName: "2nd-level describe\\(\\) name 'Account#set:setterName' is not a member notation",
+    UnclosedParentheses: "2nd-level describe\\(\\) name '#methodName\\(' is not a member notation",
+    UnmarkedGetterName: "2nd-level describe\\(\\) name 'get:getterName' is not a member notation",
+    UnmarkedMethodName: "2nd-level describe\\(\\) name 'methodName\\(\\)' is not a member notation",
+    UnmarkedPropertyName: "2nd-level describe\\(\\) name 'propertyName' is not a member notation",
+    UnmarkedSetterName: "2nd-level describe\\(\\) name 'set:setterName' is not a member notation",
+    UnopenedParentheses: "2nd-level describe\\(\\) name '#methodName\\)' is not a member notation",
+  },
 }
 
 describe('verify ESLint config', () => {
