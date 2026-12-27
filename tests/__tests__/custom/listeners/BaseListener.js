@@ -282,6 +282,39 @@ describe('BaseListener', () => {
 })
 
 describe('BaseListener', () => {
+  describe('#get:options', () => {
+    describe('should be options of the context', () => {
+      const alphaOptions = [{ max: 10 }]
+      const betaOptions = [{ max: 20 }]
+
+      const cases = [
+        {
+          input: { options: alphaOptions },
+          expected: alphaOptions,
+        },
+        {
+          input: { options: betaOptions },
+          expected: betaOptions,
+        },
+      ]
+
+      test.each(cases)('options: $input.options', ({ input, expected }) => {
+        const envelope = {
+          meta: {}, // Neutral value. The getter reads only the context
+          context: StubRuleContext.create(input),
+        }
+        const listener = BaseListener.create(envelope)
+
+        const received = listener.options
+
+        expect(received)
+          .toBe(expected)
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
   describe('#buildListenerEntry()', () => {
     describe('when .get:selector is not inherited', () => {
       describe('should throw error', () => {
