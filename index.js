@@ -8,6 +8,9 @@ export { default as jsdocPluginConfig } from './lib/configurations/plugins/jsdoc
 export { default as openreachtechPluginConfig } from './lib/configurations/plugins/openreachtech.js'
 export { default as stylisticPluginConfig } from './lib/configurations/plugins/stylistic.js'
 
+export { default as codingOrtCustomPluginConfig } from './lib/configurations/plugins/ort-custom-coding.js'
+export { default as jestOrtCustomPluginConfig } from './lib/configurations/plugins/ort-custom-jest.js'
+
 export { default as coreRuleOptionHash } from './lib/configurations/core-rule-option-hash.js'
 
 /**

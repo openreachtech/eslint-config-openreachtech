@@ -8,6 +8,9 @@ import {
   openreachtechPluginConfig,
   stylisticPluginConfig,
 
+  codingOrtCustomPluginConfig,
+  jestOrtCustomPluginConfig,
+
   coreRuleOptionHash,
 } from '../../index.js'
 
@@ -22,6 +25,9 @@ import expectedJestConfig from '../../lib/configurations/plugins/jest.js'
 import expectedJsdocConfig from '../../lib/configurations/plugins/jsdoc.js'
 import expectedOpenreachtechConfig from '../../lib/configurations/plugins/openreachtech.js'
 import expectedStylisticConfig from '../../lib/configurations/plugins/stylistic.js'
+
+import expectedCodingOrtCustomConfig from '../../lib/configurations/plugins/ort-custom-coding.js'
+import expectedJestOrtCustomConfig from '../../lib/configurations/plugins/ort-custom-jest.js'
 
 import expectedCoreRuleOptionHash from '../../lib/configurations/core-rule-option-hash.js'
 
@@ -79,6 +85,20 @@ describe('main exports', () => {
     })
   })
 
+  describe('export codingOrtCustomPluginConfig', () => {
+    test('should export the coding plugin config of the ORT custom rules', () => {
+      expect(codingOrtCustomPluginConfig)
+        .toBe(expectedCodingOrtCustomConfig)
+    })
+  })
+
+  describe('export jestOrtCustomPluginConfig', () => {
+    test('should export the jest plugin config of the ORT custom rules', () => {
+      expect(jestOrtCustomPluginConfig)
+        .toBe(expectedJestOrtCustomConfig)
+    })
+  })
+
   describe('export coreRuleOptionHash', () => {
     test('should export the core rule option hash', () => {
       expect(expectedCoreRuleOptionHash)
@@ -121,7 +141,7 @@ describe('main exports', () => {
       const received = Object.keys(mainExports)
 
       expect(received)
-        .toHaveLength(11)
+        .toHaveLength(13)
     })
   })
 })
