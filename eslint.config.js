@@ -60,6 +60,22 @@ export default [
     },
   },
 
+  // `data` is the name ESLint gives to what `context.report()` takes to fill the message.
+  {
+    files: [
+      'lib/custom/**/*.js',
+    ],
+    rules: {
+      'id-denylist': [
+        'error',
+        // There are 0 or more rest parameters in the array
+        // string
+        ...coreRuleOptionHash['id-denylist'].spreadOptions
+          .filter(it => it !== 'data'), // Kick out `data`
+      ],
+    },
+  },
+
   // Disable ESLint Comments rules for CI
   {
     rules: {
