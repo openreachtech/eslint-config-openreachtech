@@ -222,6 +222,36 @@ describe('BaseListener', () => {
 })
 
 describe('BaseListener', () => {
+  describe('#get:physicalFilename', () => {
+    describe('should be physicalFilename of the context', () => {
+      const cases = [
+        {
+          input: { physicalFilename: '/stub/cwd/lib/physical-0001.js' },
+          expected: '/stub/cwd/lib/physical-0001.js',
+        },
+        {
+          input: { physicalFilename: '/stub/cwd/lib/physical-0002.js' },
+          expected: '/stub/cwd/lib/physical-0002.js',
+        },
+      ]
+
+      test.each(cases)('physicalFilename: $input.physicalFilename', ({ input, expected }) => {
+        const envelope = {
+          meta: {}, // Neutral value. The getter reads only the context
+          context: StubRuleContext.create(input),
+        }
+        const listener = BaseListener.create(envelope)
+
+        const received = listener.physicalFilename
+
+        expect(received)
+          .toBe(expected)
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
   describe('#buildListenerEntry()', () => {
     describe('when .get:selector is not inherited', () => {
       describe('should throw error', () => {
