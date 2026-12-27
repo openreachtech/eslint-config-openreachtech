@@ -315,6 +315,39 @@ describe('BaseListener', () => {
 })
 
 describe('BaseListener', () => {
+  describe('#get:sourceCode', () => {
+    describe('should be sourceCode of the context', () => {
+      const alphaSourceCode = { text: 'const alpha = true' }
+      const betaSourceCode = { text: 'const beta = true' }
+
+      const cases = [
+        {
+          input: { sourceCode: alphaSourceCode },
+          expected: alphaSourceCode,
+        },
+        {
+          input: { sourceCode: betaSourceCode },
+          expected: betaSourceCode,
+        },
+      ]
+
+      test.each(cases)('sourceCode.text: $input.sourceCode.text', ({ input, expected }) => {
+        const envelope = {
+          meta: {}, // Neutral value. The getter reads only the context
+          context: StubRuleContext.create(input),
+        }
+        const listener = BaseListener.create(envelope)
+
+        const received = listener.sourceCode
+
+        expect(received)
+          .toBe(expected)
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
   describe('#buildListenerEntry()', () => {
     describe('when .get:selector is not inherited', () => {
       describe('should throw error', () => {
