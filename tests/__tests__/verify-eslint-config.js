@@ -50,6 +50,7 @@ const messageHash = {
     UnclosedParentheses: "2nd-level describe\\(\\) name '#methodName\\(' is not a member notation",
     UnmarkedGetterName: "2nd-level describe\\(\\) name 'get:getterName' is not a member notation",
     UnmarkedPropertyName: "2nd-level describe\\(\\) name 'propertyName' is not a member notation",
+    UnmarkedSetterName: "2nd-level describe\\(\\) name 'set:setterName' is not a member notation",
     UnopenedParentheses: "2nd-level describe\\(\\) name '#methodName\\)' is not a member notation",
   },
 }
