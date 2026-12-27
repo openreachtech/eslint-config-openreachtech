@@ -48,6 +48,7 @@ const messageHash = {
   '@ort/jest/require-member-describe': {
     MarkOnlyName: "2nd-level describe\\(\\) name '#' is not a member notation",
     ReceiveredGetterName: "2nd-level describe\\(\\) name 'Account#get:getterName' is not a member notation",
+    ReceiveredMethodName: "2nd-level describe\\(\\) name 'Account#methodName\\(\\)' is not a member notation",
     ReceiveredPropertyName: "2nd-level describe\\(\\) name 'Account#propertyName' is not a member notation",
     ReceiveredSetterName: "2nd-level describe\\(\\) name 'Account#set:setterName' is not a member notation",
     UnclosedParentheses: "2nd-level describe\\(\\) name '#methodName\\(' is not a member notation",
