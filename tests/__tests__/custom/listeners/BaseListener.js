@@ -414,6 +414,48 @@ describe('BaseListener', () => {
 })
 
 describe('BaseListener', () => {
+  describe('#invokeReport()', () => {
+    describe('should delegate to #context.report()', () => {
+      const cases = [
+        {
+          tally: {
+            messageId: 'unexpected',
+            loc: {
+              line: 12,
+              column: 4,
+            },
+          },
+        },
+        {
+          tally: {
+            messageId: 'forbidden',
+            loc: {
+              line: 34,
+              column: 8,
+            },
+          },
+        },
+      ]
+
+      test.each(cases)('messageId: $tally.messageId', ({ tally }) => {
+        const context = StubRuleContext.create()
+        const envelope = {
+          meta: {}, // Neutral value. The method reads only the context
+          context,
+        }
+        const listener = BaseListener.create(envelope)
+        const reportSpy = jest.spyOn(context, 'report')
+
+        listener.invokeReport(tally)
+
+        expect(reportSpy)
+          .toHaveBeenCalledWith(tally)
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
   describe('#buildListenerEntry()', () => {
     describe('when .get:selector is not inherited', () => {
       describe('should throw error', () => {
