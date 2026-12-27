@@ -12,6 +12,9 @@ export const jsdocPluginConfig: Linter.FlatConfig
 export const openreachtechPluginConfig: Linter.FlatConfig
 export const stylisticPluginConfig: Linter.FlatConfig
 
+export const codingOrtCustomPluginConfig: Linter.FlatConfig
+export const jestOrtCustomPluginConfig: Linter.FlatConfig
+
 export const coreRuleOptionHash: {
   'id-denylist': {
     spreadOptions: Array<string>
