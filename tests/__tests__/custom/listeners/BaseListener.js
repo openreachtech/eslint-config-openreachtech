@@ -348,6 +348,39 @@ describe('BaseListener', () => {
 })
 
 describe('BaseListener', () => {
+  describe('#get:settings', () => {
+    describe('should be settings of the context', () => {
+      const alphaSettings = { alpha: 'setting-0001' }
+      const betaSettings = { beta: 'setting-0002' }
+
+      const cases = [
+        {
+          input: { settings: alphaSettings },
+          expected: alphaSettings,
+        },
+        {
+          input: { settings: betaSettings },
+          expected: betaSettings,
+        },
+      ]
+
+      test.each(cases)('settings: $input.settings', ({ input, expected }) => {
+        const envelope = {
+          meta: {}, // Neutral value. The getter reads only the context
+          context: StubRuleContext.create(input),
+        }
+        const listener = BaseListener.create(envelope)
+
+        const received = listener.settings
+
+        expect(received)
+          .toBe(expected)
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
   describe('#buildListenerEntry()', () => {
     describe('when .get:selector is not inherited', () => {
       describe('should throw error', () => {
