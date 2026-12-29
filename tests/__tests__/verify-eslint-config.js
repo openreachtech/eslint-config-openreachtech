@@ -70,9 +70,12 @@ const messageHash = {
     testTodoBesideDescribe: 'A test\\(\\) beside a describe\\(\\) must be wrapped in a describe\\(\\) that names its condition',
   },
   '@ort/jest/require-padding-around-jest-blocks': {
+    describeLackingPaddingAfter: 'describe\\(\\) requires padding after it',
     describeLackingPaddingBefore: 'describe\\(\\) requires padding before it',
     describeLackingPaddingBeforeAtTopLevel: 'describe\\(\\) requires padding before it',
+    hookLackingPaddingAfter: 'beforeEach\\(\\) requires padding after it',
     hookLackingPaddingBefore: 'beforeEach\\(\\) requires padding before it',
+    testLackingPaddingAfter: 'test\\(\\) requires padding after it',
     testLackingPaddingBefore: 'test\\(\\) requires padding before it',
   },
 }
