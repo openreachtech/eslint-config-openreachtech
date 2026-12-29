@@ -2,6 +2,7 @@
 /* eslint-disable jest/expect-expect */
 /* eslint-disable jest/no-test-prefixes */
 /* eslint-disable jest/prefer-todo */
+/* eslint-disable @ort/jest/no-test-beside-describe */
 
 /*
  * Disabled test suite

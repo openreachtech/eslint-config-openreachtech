@@ -1,4 +1,5 @@
 /* eslint-disable jest/consistent-test-it */
+/* eslint-disable @ort/jest/no-test-beside-describe */
 
 ////////////////////////////////////////////////////////////////////////////////
 // Empty Title
