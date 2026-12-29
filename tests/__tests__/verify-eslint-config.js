@@ -60,6 +60,7 @@ const messageHash = {
   },
   '@ort/jest/require-one-member-per-class-describe': {
     NoMemberDescribe: 'Class describe\\(\\) has no member describe\\(\\)',
+    TwoMemberDescribes: 'Split the class describe\\(\\) per member',
   },
 }
 
