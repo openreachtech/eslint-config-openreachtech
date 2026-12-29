@@ -103,6 +103,9 @@ const messageHash = {
     nonObjectCaseOfInner: 'An element of a case array must be an object',
     nonObjectCaseOfOuterElement: 'An element of a case array must be an object',
   },
+  '@ort/jest/require-outer-cases-keys': {
+    unknownCaseKey: 'params is not a key of cases: use label, override, input, tally, expected or ~Cases',
+  },
 }
 
 describe('verify ESLint config', () => {
