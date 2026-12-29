@@ -42,6 +42,9 @@ const messageHash = {
     expectAnything: "'expect.anything' is restricted from being used. Never use `expect.anything\\(\\)`", // \\(\\) meaning: this message will be passed new RegExp() as is in Analyzer.
     ObjectAssign: "'Object.assign' is restricted from being used. Never use `Object.assign\\(\\)`",
   },
+  '@ort/coding/no-await-as-logical-operand': {
+    awaitAsAndOperand: 'Do not use `await` as operand of `&&`',
+  },
   '@ort/coding/no-branch-in-getter': {
     branchByConditionalExpression: 'Do not use ternary operator in getter',
     branchByIfStatement: 'Do not use `if` statements in getter',
