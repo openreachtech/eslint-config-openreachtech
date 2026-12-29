@@ -41,6 +41,11 @@ const messageHash = {
     ObjectFreeze: "'Object.freeze' is restricted from being used. Never use `Object.freeze\\(\\)`",
     MathRandom: "'Math.random' is restricted from being used. Never use `Math.random\\(\\)`",
   },
+  'jest/no-restricted-jest-methods': {
+    useFakeTimers: 'Never use `jest.useFakeTimers\\(\\)`',
+    useRealTimers: 'Never use `jest.useRealTimers\\(\\)`',
+    setSystemTime: 'Never use `jest.setSystemTime\\(\\)`',
+  },
   '@ort/coding/no-await-as-logical-operand': {
     awaitAsAndOperand: 'Do not use `await` as operand of `&&`',
     awaitAsNullishOperand: 'Do not use `await` as operand of `\\?\\?`',
