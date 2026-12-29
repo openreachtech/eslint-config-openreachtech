@@ -4,7 +4,7 @@
 
 /** @type {object} */
 const target = {}
-const extraFunc = (...args) => {}
+const extraFunc = (...values) => {}
 
 const alpha = (target?.alphaFunc)() // ❌ `no-unsafe-optional-chaining`
 const beta = (target?.beta).first // ❌ `no-unsafe-optional-chaining`
