@@ -1,3 +1,5 @@
+/* eslint-disable @ort/jest/no-test-beside-describe */
+
 // Above a describe block
 test.todo('alpha test', () => {}) // ✅️ exempted `jest/require-top-level-describe`
 
