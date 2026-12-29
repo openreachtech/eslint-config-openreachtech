@@ -35,6 +35,7 @@ import { default as BaseListenerActual } from '../../lib/custom/listeners/BaseLi
 import { default as ESLintPluginBuilderActual } from '../../lib/custom/ESLintPluginBuilder.js'
 import { default as ESLintRuleBuilderActual } from '../../lib/custom/ESLintRuleBuilder.js'
 import { default as SelectorListenerActual } from '../../lib/custom/listeners/SelectorListener.js'
+import { default as SelectorListenerCtorsBuilderActual } from '../../lib/custom/SelectorListenerCtorsBuilder.js'
 
 describe('main exports', () => {
   describe('export default', () => {
@@ -121,6 +122,7 @@ describe('main exports', () => {
       { input: 'ESLintPluginBuilder', expected: ESLintPluginBuilderActual },
       { input: 'ESLintRuleBuilder', expected: ESLintRuleBuilderActual },
       { input: 'SelectorListener', expected: SelectorListenerActual },
+      { input: 'SelectorListenerCtorsBuilder', expected: SelectorListenerCtorsBuilderActual },
     ]
 
     test.each(cases)('as $input', ({ input, expected }) => {
@@ -143,7 +145,7 @@ describe('main exports', () => {
       const received = Object.keys(mainExports)
 
       expect(received)
-        .toHaveLength(14)
+        .toHaveLength(15)
     })
   })
 })
