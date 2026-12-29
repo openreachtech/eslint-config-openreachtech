@@ -19,5 +19,6 @@ export { default as coreRuleOptionHash } from './lib/configurations/core-rule-op
 export { default as BaseListener } from './lib/custom/listeners/BaseListener.js'
 export { default as ESLintPluginBuilder } from './lib/custom/ESLintPluginBuilder.js'
 export { default as ESLintRuleBuilder } from './lib/custom/ESLintRuleBuilder.js'
+export { default as SelectorListener } from './lib/custom/listeners/SelectorListener.js'
 
 export default configAll
