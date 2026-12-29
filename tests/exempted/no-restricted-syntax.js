@@ -4,6 +4,10 @@ const alpha = new FormData() // ✅️ ignore Identifier[name=/.+(?<!Form)Data$/
 
 // -----------------------------------------------------------------------------
 
+const cancelledAt = null // ✅️ `cancelled` of `no-restricted-syntax`
+
+// -----------------------------------------------------------------------------
+
 // For no short-circuit evaluation with || operator
 /** @type {number} */
 const shortCircuitBaseValue = 999
@@ -160,6 +164,7 @@ class ItaClass extends ZetaClass { // ✅️ { selector: 'xxx' } of `no-restrict
 
 export default {
   alpha,
+  cancelledAt,
   betaValue,
   RequestInfo,
   rule,
