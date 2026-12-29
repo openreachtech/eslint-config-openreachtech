@@ -90,6 +90,7 @@ const messageHash = {
   '@ort/jest/require-cases-name': {
     outerDescribeCasesName: 'The array of the outermost describe.each\\(\\) must be named cases',
     outerTestCasesName: 'The array of the outermost test.each\\(\\) must be named cases',
+    outerTestCasesNameOfArrayLiteral: 'The array of the outermost test.each\\(\\) must be named cases',
   },
 }
 
