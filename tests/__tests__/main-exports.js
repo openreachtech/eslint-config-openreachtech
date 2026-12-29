@@ -34,6 +34,7 @@ import expectedCoreRuleOptionHash from '../../lib/configurations/core-rule-optio
 import { default as BaseListenerActual } from '../../lib/custom/listeners/BaseListener.js'
 import { default as ESLintPluginBuilderActual } from '../../lib/custom/ESLintPluginBuilder.js'
 import { default as ESLintRuleBuilderActual } from '../../lib/custom/ESLintRuleBuilder.js'
+import { default as SelectorListenerActual } from '../../lib/custom/listeners/SelectorListener.js'
 
 describe('main exports', () => {
   describe('export default', () => {
@@ -119,6 +120,7 @@ describe('main exports', () => {
       { input: 'BaseListener', expected: BaseListenerActual },
       { input: 'ESLintPluginBuilder', expected: ESLintPluginBuilderActual },
       { input: 'ESLintRuleBuilder', expected: ESLintRuleBuilderActual },
+      { input: 'SelectorListener', expected: SelectorListenerActual },
     ]
 
     test.each(cases)('as $input', ({ input, expected }) => {
@@ -141,7 +143,7 @@ describe('main exports', () => {
       const received = Object.keys(mainExports)
 
       expect(received)
-        .toHaveLength(13)
+        .toHaveLength(14)
     })
   })
 })
