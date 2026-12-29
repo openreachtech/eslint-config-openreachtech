@@ -44,6 +44,7 @@ const messageHash = {
   },
   '@ort/coding/no-await-as-logical-operand': {
     awaitAsAndOperand: 'Do not use `await` as operand of `&&`',
+    awaitAsNullishOperand: 'Do not use `await` as operand of `\\?\\?`',
   },
   '@ort/coding/no-branch-in-getter': {
     branchByConditionalExpression: 'Do not use ternary operator in getter',
