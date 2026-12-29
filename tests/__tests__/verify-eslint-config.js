@@ -45,6 +45,7 @@ const messageHash = {
   '@ort/coding/no-branch-in-getter': {
     branchByConditionalExpression: 'Do not use ternary operator in getter',
     branchByIfStatement: 'Do not use `if` statements in getter',
+    branchBySwitchStatement: 'Do not use `switch` statements in getter',
   },
   '@ort/jest/require-top-level-describe': {
     ClassName: "Top-level describe\\(\\) name 'OtherClass' does not match the class name",
