@@ -107,6 +107,9 @@ const messageHash = {
     unknownCaseKey: 'params is not a key of cases: use label, override, input, tally, expected or ~Cases',
     unknownCaseKeyOfDescribeEach: 'actual is not a key of cases: use label, override, input, tally, expected or ~Cases',
   },
+  '@ort/jest/require-inner-cases-keys': {
+    missingPrefixKey: 'An element of betaCases must have the key beta',
+  },
 }
 
 describe('verify ESLint config', () => {
