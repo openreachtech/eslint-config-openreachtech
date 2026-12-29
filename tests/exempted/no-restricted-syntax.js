@@ -36,6 +36,7 @@ document.createElement('div')
   .add('unit-layout')
 const isRadioNodeList = value => value instanceof RadioNodeList // ✅️ ignore Identifier[name=/.+(?<!class|databaseInclude|RadioNode)List$/] of `no-restricted-syntax` against RadioNodeList
 const databaseIncludeList = [true] // ✅️ { selector: 'Identifier[name=/.+(?<!class|databaseInclude|databaseInclude|RadioNode)List$/]' } of `no-restricted-syntax` against databaseIncludeList
+const GraphQLList = null // ✅️ ignore Identifier[name=/.+(?<!class|databaseInclude|GraphQL|RadioNode)List$/] of `no-restricted-syntax` against GraphQLList
 
 Array.isArray([]) // ✅️ ignore Identifier[name=/^(?!(?:isArray|…)$).+Array$/] of `no-restricted-syntax` against isArray
 const bytes = new Uint8Array(4) // ✅️ ignore Identifier[name=/^(?!(?:isArray|…)$).+Array$/] of `no-restricted-syntax` against Uint8Array
@@ -173,6 +174,7 @@ export default {
   fromArray,
   isRadioNodeList,
   databaseIncludeList,
+  GraphQLList,
   googleTagManager,
 
   gammaPayload,
