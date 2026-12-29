@@ -58,6 +58,10 @@ const messageHash = {
     UnmarkedSetterName: "2nd-level describe\\(\\) name 'set:setterName' is not a member notation",
     UnopenedParentheses: "2nd-level describe\\(\\) name '#methodName\\)' is not a member notation",
   },
+  '@ort/jest/require-one-member-per-class-describe': {
+    NoMemberDescribe: 'Class describe\\(\\) has no member describe\\(\\)',
+    TwoMemberDescribes: 'Split the class describe\\(\\) per member',
+  },
 }
 
 describe('verify ESLint config', () => {
