@@ -100,6 +100,7 @@ const messageHash = {
   },
   '@ort/jest/require-object-cases': {
     nonObjectCase: 'An element of a case array must be an object',
+    nonObjectCaseOfInner: 'An element of a case array must be an object',
   },
 }
 
