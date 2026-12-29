@@ -1,3 +1,5 @@
+/* eslint-disable @ort/jest/require-cases-name */
+
 describe('alpha', () => {
   const cases = [
     { input: 'beta' },
