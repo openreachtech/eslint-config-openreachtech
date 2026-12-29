@@ -1,4 +1,5 @@
 /* eslint-disable @ort/jest/require-cases-name */
+/* eslint-disable @ort/jest/require-inner-cases-keys */
 
 const cases = [
   { input: 'alpha' },
