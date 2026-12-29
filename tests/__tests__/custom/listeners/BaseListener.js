@@ -192,6 +192,270 @@ describe('BaseListener', () => {
 })
 
 describe('BaseListener', () => {
+  describe('#get:filename', () => {
+    describe('should be filename of the context', () => {
+      const cases = [
+        {
+          input: { filename: '/stub/cwd/lib/filename-0001.js' },
+          expected: '/stub/cwd/lib/filename-0001.js',
+        },
+        {
+          input: { filename: '/stub/cwd/lib/filename-0002.js' },
+          expected: '/stub/cwd/lib/filename-0002.js',
+        },
+      ]
+
+      test.each(cases)('filename: $input.filename', ({ input, expected }) => {
+        const envelope = {
+          meta: {}, // Neutral value. The getter reads only the context
+          context: StubRuleContext.create(input),
+        }
+        const listener = BaseListener.create(envelope)
+
+        const received = listener.filename
+
+        expect(received)
+          .toBe(expected)
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
+  describe('#get:physicalFilename', () => {
+    describe('should be physicalFilename of the context', () => {
+      const cases = [
+        {
+          input: { physicalFilename: '/stub/cwd/lib/physical-0001.js' },
+          expected: '/stub/cwd/lib/physical-0001.js',
+        },
+        {
+          input: { physicalFilename: '/stub/cwd/lib/physical-0002.js' },
+          expected: '/stub/cwd/lib/physical-0002.js',
+        },
+      ]
+
+      test.each(cases)('physicalFilename: $input.physicalFilename', ({ input, expected }) => {
+        const envelope = {
+          meta: {}, // Neutral value. The getter reads only the context
+          context: StubRuleContext.create(input),
+        }
+        const listener = BaseListener.create(envelope)
+
+        const received = listener.physicalFilename
+
+        expect(received)
+          .toBe(expected)
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
+  describe('#get:cwd', () => {
+    describe('should be cwd of the context', () => {
+      const cases = [
+        {
+          input: { cwd: '/stub/cwd-0001' },
+          expected: '/stub/cwd-0001',
+        },
+        {
+          input: { cwd: '/stub/cwd-0002' },
+          expected: '/stub/cwd-0002',
+        },
+      ]
+
+      test.each(cases)('cwd: $input.cwd', ({ input, expected }) => {
+        const envelope = {
+          meta: {}, // Neutral value. The getter reads only the context
+          context: StubRuleContext.create(input),
+        }
+        const listener = BaseListener.create(envelope)
+
+        const received = listener.cwd
+
+        expect(received)
+          .toBe(expected)
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
+  describe('#get:options', () => {
+    describe('should be options of the context', () => {
+      const alphaOptions = [{ max: 10 }]
+      const betaOptions = [{ max: 20 }]
+
+      const cases = [
+        {
+          input: { options: alphaOptions },
+          expected: alphaOptions,
+        },
+        {
+          input: { options: betaOptions },
+          expected: betaOptions,
+        },
+      ]
+
+      test.each(cases)('options: $input.options', ({ input, expected }) => {
+        const envelope = {
+          meta: {}, // Neutral value. The getter reads only the context
+          context: StubRuleContext.create(input),
+        }
+        const listener = BaseListener.create(envelope)
+
+        const received = listener.options
+
+        expect(received)
+          .toBe(expected)
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
+  describe('#get:sourceCode', () => {
+    describe('should be sourceCode of the context', () => {
+      const alphaSourceCode = { text: 'const alpha = true' }
+      const betaSourceCode = { text: 'const beta = true' }
+
+      const cases = [
+        {
+          input: { sourceCode: alphaSourceCode },
+          expected: alphaSourceCode,
+        },
+        {
+          input: { sourceCode: betaSourceCode },
+          expected: betaSourceCode,
+        },
+      ]
+
+      test.each(cases)('sourceCode.text: $input.sourceCode.text', ({ input, expected }) => {
+        const envelope = {
+          meta: {}, // Neutral value. The getter reads only the context
+          context: StubRuleContext.create(input),
+        }
+        const listener = BaseListener.create(envelope)
+
+        const received = listener.sourceCode
+
+        expect(received)
+          .toBe(expected)
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
+  describe('#get:settings', () => {
+    describe('should be settings of the context', () => {
+      const alphaSettings = { alpha: 'setting-0001' }
+      const betaSettings = { beta: 'setting-0002' }
+
+      const cases = [
+        {
+          input: { settings: alphaSettings },
+          expected: alphaSettings,
+        },
+        {
+          input: { settings: betaSettings },
+          expected: betaSettings,
+        },
+      ]
+
+      test.each(cases)('settings: $input.settings', ({ input, expected }) => {
+        const envelope = {
+          meta: {}, // Neutral value. The getter reads only the context
+          context: StubRuleContext.create(input),
+        }
+        const listener = BaseListener.create(envelope)
+
+        const received = listener.settings
+
+        expect(received)
+          .toBe(expected)
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
+  describe('#get:languageOptions', () => {
+    describe('should be languageOptions of the context', () => {
+      const alphaLanguageOptions = { ecmaVersion: 2022 }
+      const betaLanguageOptions = { ecmaVersion: 2024 }
+
+      const cases = [
+        {
+          input: { languageOptions: alphaLanguageOptions },
+          expected: alphaLanguageOptions,
+        },
+        {
+          input: { languageOptions: betaLanguageOptions },
+          expected: betaLanguageOptions,
+        },
+      ]
+
+      test.each(cases)('languageOptions.ecmaVersion: $input.languageOptions.ecmaVersion', ({ input, expected }) => {
+        const envelope = {
+          meta: {}, // Neutral value. The getter reads only the context
+          context: StubRuleContext.create(input),
+        }
+        const listener = BaseListener.create(envelope)
+
+        const received = listener.languageOptions
+
+        expect(received)
+          .toBe(expected)
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
+  describe('#invokeReport()', () => {
+    describe('should delegate to #context.report()', () => {
+      const cases = [
+        {
+          tally: {
+            messageId: 'unexpected',
+            loc: {
+              line: 12,
+              column: 4,
+            },
+          },
+        },
+        {
+          tally: {
+            messageId: 'forbidden',
+            loc: {
+              line: 34,
+              column: 8,
+            },
+          },
+        },
+      ]
+
+      test.each(cases)('messageId: $tally.messageId', ({ tally }) => {
+        const context = StubRuleContext.create()
+        const envelope = {
+          meta: {}, // Neutral value. The method reads only the context
+          context,
+        }
+        const listener = BaseListener.create(envelope)
+        const reportSpy = jest.spyOn(context, 'report')
+
+        listener.invokeReport(tally)
+
+        expect(reportSpy)
+          .toHaveBeenCalledWith(tally)
+      })
+    })
+  })
+})
+
+describe('BaseListener', () => {
   describe('#buildListenerEntry()', () => {
     describe('when .get:selector is not inherited', () => {
       describe('should throw error', () => {

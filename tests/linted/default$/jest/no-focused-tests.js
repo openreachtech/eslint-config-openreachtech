@@ -1,5 +1,7 @@
 /* eslint-disable jest/consistent-test-it */
 /* eslint-disable jest/expect-expect */
+/* eslint-disable @ort/jest/no-test-beside-describe */
+/* eslint-disable @ort/jest/require-padding-around-jest-blocks */
 
 describe.only('foo', () => {}) // ❌ `jest/no-focused-tests`
 it.only('foo', () => {}) // ❌ `jest/no-focused-tests`
