@@ -295,8 +295,10 @@ describe('SelectorListenerCtorsBuilder', () => {
     /**
      * @type {Array<{
      *   input: ConstructorParameters<typeof SelectorListenerCtorsBuilder>[0]
-     *   expectedSelectors: Array<[string, string]>
-     *   expectedMessageIds: Array<[string, string]>
+     *   expected: {
+     *     selectors: Array<[string, string]>
+     *     messageIds: Array<[string, string]>
+     *   }
      * }>}
      */
     const cases = [
@@ -307,14 +309,16 @@ describe('SelectorListenerCtorsBuilder', () => {
             beta: 'MemberExpression',
           },
         },
-        expectedSelectors: [
-          ['selector', 'CallExpression'],
-          ['selector', 'MemberExpression'],
-        ],
-        expectedMessageIds: [
-          ['messageId', 'alpha'],
-          ['messageId', 'beta'],
-        ],
+        expected: {
+          selectors: [
+            ['selector', 'CallExpression'],
+            ['selector', 'MemberExpression'],
+          ],
+          messageIds: [
+            ['messageId', 'alpha'],
+            ['messageId', 'beta'],
+          ],
+        },
       },
       {
         input: {
@@ -324,38 +328,40 @@ describe('SelectorListenerCtorsBuilder', () => {
             epsilon: 'Literal',
           },
         },
-        expectedSelectors: [
-          ['selector', 'ImportDeclaration'],
-          ['selector', 'Identifier'],
-          ['selector', 'Literal'],
-        ],
-        expectedMessageIds: [
-          ['messageId', 'gamma'],
-          ['messageId', 'delta'],
-          ['messageId', 'epsilon'],
-        ],
+        expected: {
+          selectors: [
+            ['selector', 'ImportDeclaration'],
+            ['selector', 'Identifier'],
+            ['selector', 'Literal'],
+          ],
+          messageIds: [
+            ['messageId', 'gamma'],
+            ['messageId', 'delta'],
+            ['messageId', 'epsilon'],
+          ],
+        },
       },
     ]
 
     describe('should bind the selectors in the order of the lookup', () => {
-      test.each(cases)('messageIds: $input.messageSelectorLookup', ({ input, expectedSelectors }) => {
+      test.each(cases)('messageIds: $input.messageSelectorLookup', ({ input, expected }) => {
         const builder = SelectorListenerCtorsBuilder.create(input)
 
         const received = builder.buildListenerCtors()
 
         expect.each(received)
-          .toHaveProperty.each(expectedSelectors)
+          .toHaveProperty.each(expected.selectors)
       })
     })
 
     describe('should bind the messageIds in the order of the lookup', () => {
-      test.each(cases)('messageIds: $input.messageSelectorLookup', ({ input, expectedMessageIds }) => {
+      test.each(cases)('messageIds: $input.messageSelectorLookup', ({ input, expected }) => {
         const builder = SelectorListenerCtorsBuilder.create(input)
 
         const received = builder.buildListenerCtors()
 
         expect.each(received)
-          .toHaveProperty.each(expectedMessageIds)
+          .toHaveProperty.each(expected.messageIds)
       })
     })
   })
