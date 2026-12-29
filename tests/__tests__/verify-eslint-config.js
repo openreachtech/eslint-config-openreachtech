@@ -109,6 +109,7 @@ const messageHash = {
   },
   '@ort/jest/require-inner-cases-keys': {
     missingPrefixKey: 'An element of betaCases must have the key beta',
+    missingPrefixKeyOfOuterElement: 'An element of valueCases must have the key value',
   },
 }
 
