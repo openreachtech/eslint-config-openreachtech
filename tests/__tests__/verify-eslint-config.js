@@ -87,6 +87,13 @@ const messageHash = {
     nullishCoalescingInDescribe: 'Do not use `\\?\\?` in `describe\\(\\)`',
     ternaryOperatorInDescribe: 'Do not use ternary operator in `describe\\(\\)`',
   },
+  '@ort/jest/require-cases-name': {
+    innerDescribeCasesName: 'The array of an inner describe.each\\(\\) must be named with the suffix Cases',
+    innerTestCasesName: 'The array of an inner test.each\\(\\) must be named with the suffix Cases',
+    outerDescribeCasesName: 'The array of the outermost describe.each\\(\\) must be named cases',
+    outerTestCasesName: 'The array of the outermost test.each\\(\\) must be named cases',
+    outerTestCasesNameOfArrayLiteral: 'The array of the outermost test.each\\(\\) must be named cases',
+  },
 }
 
 describe('verify ESLint config', () => {
