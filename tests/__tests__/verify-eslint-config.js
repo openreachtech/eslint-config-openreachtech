@@ -71,6 +71,7 @@ const messageHash = {
   },
   '@ort/jest/require-padding-around-jest-blocks': {
     describeLackingPaddingBefore: 'describe\\(\\) requires padding before it',
+    hookLackingPaddingBefore: 'beforeEach\\(\\) requires padding before it',
     testLackingPaddingBefore: 'test\\(\\) requires padding before it',
   },
 }
