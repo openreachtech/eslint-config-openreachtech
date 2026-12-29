@@ -105,6 +105,7 @@ const messageHash = {
   },
   '@ort/jest/require-outer-cases-keys': {
     unknownCaseKey: 'params is not a key of cases: use label, override, input, tally, expected or ~Cases',
+    unknownCaseKeyOfDescribeEach: 'actual is not a key of cases: use label, override, input, tally, expected or ~Cases',
   },
 }
 
