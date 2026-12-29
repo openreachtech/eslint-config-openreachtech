@@ -94,6 +94,10 @@ const messageHash = {
     outerTestCasesName: 'The array of the outermost test.each\\(\\) must be named cases',
     outerTestCasesNameOfArrayLiteral: 'The array of the outermost test.each\\(\\) must be named cases',
   },
+  '@ort/jest/no-tagged-template-each': {
+    taggedTemplateDescribeEach: 'describe.each\\(\\) must take an array, not a tagged template',
+    taggedTemplateTestEach: 'test.each\\(\\) must take an array, not a tagged template',
+  },
 }
 
 describe('verify ESLint config', () => {
