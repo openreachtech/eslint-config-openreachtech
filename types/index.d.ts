@@ -46,6 +46,7 @@ export const coreRuleOptionHash: {
 export { default as BaseListener } from '../lib/custom/listeners/BaseListener.js'
 export { default as ESLintPluginBuilder } from '../lib/custom/ESLintPluginBuilder.js'
 export { default as ESLintRuleBuilder } from '../lib/custom/ESLintRuleBuilder.js'
+export { default as SelectorListener } from '../lib/custom/listeners/SelectorListener.js'
 
 declare const configurations: Array<Linter.FlatConfig>
 
