@@ -39,6 +39,31 @@ npm install --save-dev \
 | jsdoc | ESLint JSDoc plugin rules |
 | eslint-comments | ESLint eslint-comments plugin rules |
 | openreachtech | ESLint Open Reach Tech Inc. plugin rules |
+| ort-custom-coding | ESLint Open Reach Tech Inc. custom rules for coding |
+| ort-custom-jest | ESLint Open Reach Tech Inc. custom rules for Jest |
+
+### Custom Rules
+
+| rule | description |
+| :-- | :-- |
+| `@ort/coding/no-await-as-logical-operand` | Prohibit an await as an operand of a logical expression |
+| `@ort/coding/no-branch-in-getter` | Prohibit a branch statement in a getter |
+| `@ort/jest/no-logic-in-describe` | Prohibit logic in a `describe()` |
+| `@ort/jest/no-tagged-template-each` | Prohibit a tagged template table of `describe.each()` and `test.each()` |
+| `@ort/jest/no-test-beside-describe` | Prohibit a `test()` beside a `describe()` |
+| `@ort/jest/require-cases-name` | Require the array of the outermost `each()` to be named `cases` and of an inner one `~Cases` |
+| `@ort/jest/require-inner-cases-keys` | Require the inner cases to hold the key their name says and no key of the outermost cases |
+| `@ort/jest/require-member-describe` | Require the 2nd-level `describe()` of a class test to be named with a member notation |
+| `@ort/jest/require-object-cases` | Require the elements of a case array to be objects |
+| `@ort/jest/require-one-member-per-class-describe` | Require the top-level `describe()` of a class test to hold one member `describe()` |
+| `@ort/jest/require-outer-cases-keys` | Require the keys of the outermost cases to be `label`, `override`, `input`, `tally`, `expected` or `~Cases` |
+| `@ort/jest/require-padding-around-jest-blocks` | Require padding before and after a `describe()`, a `test()` and a hook |
+| `@ort/jest/require-test-each-in-describe-each` | Require `test.each()` in `describe.each()` |
+| `@ort/jest/require-top-level-describe` | Require the top-level `describe()` of a class test to be named with the class name |
+
+全てのカスタムルールは `error` に設定されます。
+
+Jest 用のカスタムルールは [(4) All Rules as is](#4-all-rules-as-is) で `tests/**/*.js` に適用されます。
 
 ##  Usage
 
