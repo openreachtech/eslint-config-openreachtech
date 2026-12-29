@@ -4,6 +4,10 @@ const alpha = new FormData() // ✅️ ignore Identifier[name=/.+(?<!Form)Data$/
 
 // -----------------------------------------------------------------------------
 
+const cancelledAt = null // ✅️ `cancelled` of `no-restricted-syntax`
+
+// -----------------------------------------------------------------------------
+
 // For no short-circuit evaluation with || operator
 /** @type {number} */
 const shortCircuitBaseValue = 999
@@ -32,10 +36,11 @@ document.createElement('form')
   .namedItem('name') // ✅️ ignore Identifier[name=/.+(?<!get|set|remove|named)Item$/] of `no-restricted-syntax` against namedItem
 
 document.createElement('div')
-  .classList // ✅️ ignore Identifier[name=/.+(?<!class|databaseInclude|RadioNode)List$/] of `no-restricted-syntax` against classList
+  .classList // ✅️ ignore Identifier[name=/.+(?<!class|databaseInclude|GraphQL|RadioNode)List$/] of `no-restricted-syntax` against classList
   .add('unit-layout')
-const isRadioNodeList = value => value instanceof RadioNodeList // ✅️ ignore Identifier[name=/.+(?<!class|databaseInclude|RadioNode)List$/] of `no-restricted-syntax` against RadioNodeList
-const databaseIncludeList = [true] // ✅️ { selector: 'Identifier[name=/.+(?<!class|databaseInclude|databaseInclude|RadioNode)List$/]' } of `no-restricted-syntax` against databaseIncludeList
+const isRadioNodeList = value => value instanceof RadioNodeList // ✅️ ignore Identifier[name=/.+(?<!class|databaseInclude|GraphQL|RadioNode)List$/] of `no-restricted-syntax` against RadioNodeList
+const databaseIncludeList = [true] // ✅️ { selector: 'Identifier[name=/.+(?<!class|databaseInclude|GraphQL|RadioNode)List$/]' } of `no-restricted-syntax` against databaseIncludeList
+const GraphQLList = null // ✅️ ignore Identifier[name=/.+(?<!class|databaseInclude|GraphQL|RadioNode)List$/] of `no-restricted-syntax` against GraphQLList
 
 Array.isArray([]) // ✅️ ignore Identifier[name=/^(?!(?:isArray|…)$).+Array$/] of `no-restricted-syntax` against isArray
 const bytes = new Uint8Array(4) // ✅️ ignore Identifier[name=/^(?!(?:isArray|…)$).+Array$/] of `no-restricted-syntax` against Uint8Array
@@ -159,6 +164,7 @@ class ItaClass extends ZetaClass { // ✅️ { selector: 'xxx' } of `no-restrict
 
 export default {
   alpha,
+  cancelledAt,
   betaValue,
   RequestInfo,
   rule,
@@ -173,6 +179,7 @@ export default {
   fromArray,
   isRadioNodeList,
   databaseIncludeList,
+  GraphQLList,
   googleTagManager,
 
   gammaPayload,
