@@ -80,6 +80,7 @@ const messageHash = {
   },
   '@ort/jest/no-logic-in-describe': {
     ifStatementInDescribe: 'Do not use `if` statements in `describe\\(\\)`',
+    ifStatementInDescribeEach: 'Do not use `if` statements in `describe\\(\\)`',
     ternaryOperatorInDescribe: 'Do not use ternary operator in `describe\\(\\)`',
   },
 }
