@@ -1,5 +1,3 @@
-/* eslint-disable no-restricted-syntax */
-
 describe('alpha', () => {
   const beta = 1
 
