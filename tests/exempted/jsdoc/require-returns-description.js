@@ -5,10 +5,10 @@ class RequireReturnsDescription {
   /**
    * Constructor.
    *
-   * @param {object} args
+   * @param {object} options
    */
-  constructor (args) {
-    this.args = args
+  constructor (options) {
+    this.options = options
   }
 
   // ✅ `jsdoc/require-returns-description`
@@ -19,7 +19,7 @@ class RequireReturnsDescription {
   method (params) {
     const extended = {
       ...params,
-      args: this.args,
+      options: this.options,
     }
 
     return [
