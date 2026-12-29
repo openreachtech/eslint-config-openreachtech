@@ -38,6 +38,7 @@ const messageHash = {
     ArraySort: "'sort' is restricted from being used. Use `Array#toSorted\\(\\)` instead of `Array#sort\\(\\)`",
     expectAnything: "'expect.anything' is restricted from being used. Never use `expect.anything\\(\\)`", // \\(\\) meaning: this message will be passed new RegExp() as is in Analyzer.
     ObjectAssign: "'Object.assign' is restricted from being used. Never use `Object.assign\\(\\)`",
+    ObjectFreeze: "'Object.freeze' is restricted from being used. Never use `Object.freeze\\(\\)`",
     MathRandom: "'Math.random' is restricted from being used. Never use `Math.random\\(\\)`",
   },
   '@ort/coding/no-await-as-logical-operand': {
