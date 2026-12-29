@@ -2,7 +2,7 @@ describe('Sample', () => { // ✅ { ignoreTopLevelDescribe: true } of `jest/pref
   describe('#method()', () => {
     const cases = [
       {
-        params: {
+        input: {
           UserId: 10001,
         },
         expected: {
@@ -10,7 +10,7 @@ describe('Sample', () => { // ✅ { ignoreTopLevelDescribe: true } of `jest/pref
         },
       },
       {
-        params: {
+        input: {
           UserId: 10002,
         },
         expected: {
@@ -19,9 +19,9 @@ describe('Sample', () => { // ✅ { ignoreTopLevelDescribe: true } of `jest/pref
       },
     ]
 
-    test.each(cases)('UserId: $params.UserId', ({ params, expected }) => { // ✅ `jest/prefer-lowercase-title`
+    test.each(cases)('UserId: $input.UserId', ({ input, expected }) => { // ✅ `jest/prefer-lowercase-title`
       const actual = {
-        username: `user${params.UserId}`,
+        username: `user${input.UserId}`,
       }
 
       expect(actual)
