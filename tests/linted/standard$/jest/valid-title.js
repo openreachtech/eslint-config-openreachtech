@@ -1,5 +1,6 @@
 /* eslint-disable jest/consistent-test-it */
 /* eslint-disable @ort/jest/no-test-beside-describe */
+/* eslint-disable @ort/jest/require-padding-around-jest-blocks */
 
 ////////////////////////////////////////////////////////////////////////////////
 // Empty Title
