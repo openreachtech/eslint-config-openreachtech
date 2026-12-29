@@ -73,6 +73,7 @@ const messageHash = {
     describeLackingPaddingAfter: 'describe\\(\\) requires padding after it',
     describeLackingPaddingBefore: 'describe\\(\\) requires padding before it',
     describeLackingPaddingBeforeAtTopLevel: 'describe\\(\\) requires padding before it',
+    hookLackingPaddingAfter: 'beforeEach\\(\\) requires padding after it',
     hookLackingPaddingBefore: 'beforeEach\\(\\) requires padding before it',
     testLackingPaddingAfter: 'test\\(\\) requires padding after it',
     testLackingPaddingBefore: 'test\\(\\) requires padding before it',
