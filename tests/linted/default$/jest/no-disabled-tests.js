@@ -3,6 +3,7 @@
 /* eslint-disable jest/no-test-prefixes */
 /* eslint-disable jest/prefer-todo */
 /* eslint-disable @ort/jest/no-test-beside-describe */
+/* eslint-disable @ort/jest/require-padding-around-jest-blocks */
 
 /*
  * Disabled test suite
