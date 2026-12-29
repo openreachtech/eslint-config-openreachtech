@@ -98,6 +98,9 @@ const messageHash = {
     taggedTemplateDescribeEach: 'describe.each\\(\\) must take an array, not a tagged template',
     taggedTemplateTestEach: 'test.each\\(\\) must take an array, not a tagged template',
   },
+  '@ort/jest/require-object-cases': {
+    nonObjectCase: 'An element of a case array must be an object',
+  },
 }
 
 describe('verify ESLint config', () => {
