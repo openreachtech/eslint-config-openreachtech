@@ -110,6 +110,8 @@ const messageHash = {
   '@ort/jest/require-inner-cases-keys': {
     missingPrefixKey: 'An element of betaCases must have the key beta',
     missingPrefixKeyOfOuterElement: 'An element of valueCases must have the key value',
+    shadowedCaseKey: 'input of valueCases is already used by cases',
+    shadowedCaseKeyOfOuterElement: 'tally of valueCases is already used by cases',
   },
 }
 
