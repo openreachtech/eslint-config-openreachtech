@@ -1,4 +1,5 @@
 /* eslint-disable no-unused-vars */
+/* eslint-disable @ort/jest/no-logic-in-describe */
 
 describe('no ternary operator in describe()', () => {
   const condition = true
