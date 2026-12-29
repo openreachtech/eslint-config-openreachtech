@@ -62,6 +62,12 @@ const messageHash = {
     NoMemberDescribe: 'Class describe\\(\\) has no member describe\\(\\)',
     TwoMemberDescribes: 'Split the class describe\\(\\) per member',
   },
+  '@ort/jest/no-test-beside-describe': {
+    testBeforeDescribe: 'A test\\(\\) beside a describe\\(\\) must be wrapped in a describe\\(\\) that names its condition',
+    testBesideDescribe: 'A test\\(\\) beside a describe\\(\\) must be wrapped in a describe\\(\\) that names its condition',
+    testEachBesideDescribeEach: 'A test\\(\\) beside a describe\\(\\) must be wrapped in a describe\\(\\) that names its condition',
+    testTodoBesideDescribe: 'A test\\(\\) beside a describe\\(\\) must be wrapped in a describe\\(\\) that names its condition',
+  },
 }
 
 describe('verify ESLint config', () => {
