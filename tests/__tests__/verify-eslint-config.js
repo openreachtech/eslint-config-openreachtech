@@ -78,6 +78,9 @@ const messageHash = {
     testLackingPaddingAfter: 'test\\(\\) requires padding after it',
     testLackingPaddingBefore: 'test\\(\\) requires padding before it',
   },
+  '@ort/jest/no-logic-in-describe': {
+    ifStatementInDescribe: 'Do not use `if` statements in `describe\\(\\)`',
+  },
 }
 
 describe('verify ESLint config', () => {
