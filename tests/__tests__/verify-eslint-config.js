@@ -78,6 +78,15 @@ const messageHash = {
     testLackingPaddingAfter: 'test\\(\\) requires padding after it',
     testLackingPaddingBefore: 'test\\(\\) requires padding before it',
   },
+  '@ort/jest/no-logic-in-describe': {
+    higherOrderFunctionInDescribe: 'Do not use higher-order functions in `describe\\(\\)`: iterate with `expect.each\\(\\)`',
+    ifStatementInDescribe: 'Do not use `if` statements in `describe\\(\\)`',
+    ifStatementInDescribeEach: 'Do not use `if` statements in `describe\\(\\)`',
+    logicalAndInDescribe: 'Do not use `&&` in `describe\\(\\)`',
+    logicalOrInDescribe: 'Do not use `\\|\\|` in `describe\\(\\)`',
+    nullishCoalescingInDescribe: 'Do not use `\\?\\?` in `describe\\(\\)`',
+    ternaryOperatorInDescribe: 'Do not use ternary operator in `describe\\(\\)`',
+  },
 }
 
 describe('verify ESLint config', () => {
