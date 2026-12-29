@@ -87,6 +87,11 @@ const messageHash = {
     nullishCoalescingInDescribe: 'Do not use `\\?\\?` in `describe\\(\\)`',
     ternaryOperatorInDescribe: 'Do not use ternary operator in `describe\\(\\)`',
   },
+  '@ort/jest/require-cases-name': {
+    outerDescribeCasesName: 'The array of the outermost describe.each\\(\\) must be named cases',
+    outerTestCasesName: 'The array of the outermost test.each\\(\\) must be named cases',
+    outerTestCasesNameOfArrayLiteral: 'The array of the outermost test.each\\(\\) must be named cases',
+  },
 }
 
 describe('verify ESLint config', () => {
