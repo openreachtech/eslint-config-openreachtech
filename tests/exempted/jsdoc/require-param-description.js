@@ -6,10 +6,10 @@ class RequireParamDescription {
   /**
    * Constructor.
    *
-   * @param {object} args
+   * @param {object} options
    */
-  constructor (args) {
-    this.args = args
+  constructor (options) {
+    this.options = options
   }
 
   // ✅ `jsdoc/require-param-description`
@@ -20,7 +20,7 @@ class RequireParamDescription {
   method (params) {
     const extended = {
       ...params,
-      args: this.args,
+      options: this.options,
     }
 
     return [
