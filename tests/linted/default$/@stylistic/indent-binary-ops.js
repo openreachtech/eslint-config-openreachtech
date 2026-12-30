@@ -1,5 +1,3 @@
-/* eslint-disable openreachtech/indent-in-infix-expression */
-
 /*
  * Binary expressions
  */
@@ -52,14 +50,14 @@ const omicron = alpha === 100
 || beta !== 100 // ❌ `@stylistic/indent-binary-ops`
 
 const pi = alpha === 100
-  || beta === 100 // ✅ `openreachtech/indent-in-infix-expression`
+  || beta === 100 // ✅ `@stylistic/indent-binary-ops`
     || gamma === 100 // ❌ `@stylistic/indent-binary-ops`
 
 const rho = alpha === 100
 && beta === 100 // ❌ `@stylistic/indent-binary-ops`
 
 const sigma = alpha === 100
-  && beta === 100 // ✅ `openreachtech/indent-in-infix-expression`
+  && beta === 100 // ✅ `@stylistic/indent-binary-ops`
     && gamma === 100 // ❌ `@stylistic/indent-binary-ops`
 
 export default {
