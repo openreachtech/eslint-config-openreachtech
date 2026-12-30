@@ -1,5 +1,6 @@
 /* eslint-disable jsdoc/require-jsdoc */
 /* eslint-disable no-restricted-syntax */
+/* eslint-disable @ort/jest/no-test-beside-describe */
 
 function setupAlpha (options) {
   /* ... */

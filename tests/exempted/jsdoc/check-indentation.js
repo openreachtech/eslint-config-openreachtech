@@ -109,5 +109,5 @@ export default {
 /**
  * @import {
  *   Epsilon,
- * } from '../../../types/fixtures.js' // ✅️ { excludeTags: ['import'] } of `jsdoc/check-indentation`
+ * } from '../../haystacks/types/fixtures.js' // ✅️ { excludeTags: ['import'] } of `jsdoc/check-indentation`
  */
