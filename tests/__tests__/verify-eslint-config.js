@@ -38,6 +38,13 @@ const messageHash = {
     ArraySort: "'sort' is restricted from being used. Use `Array#toSorted\\(\\)` instead of `Array#sort\\(\\)`",
     expectAnything: "'expect.anything' is restricted from being used. Never use `expect.anything\\(\\)`", // \\(\\) meaning: this message will be passed new RegExp() as is in Analyzer.
     ObjectAssign: "'Object.assign' is restricted from being used. Never use `Object.assign\\(\\)`",
+    ObjectFreeze: "'Object.freeze' is restricted from being used. Never use `Object.freeze\\(\\)`",
+    MathRandom: "'Math.random' is restricted from being used. Never use `Math.random\\(\\)`",
+  },
+  'jest/no-restricted-jest-methods': {
+    useFakeTimers: 'Never use `jest.useFakeTimers\\(\\)`',
+    useRealTimers: 'Never use `jest.useRealTimers\\(\\)`',
+    setSystemTime: 'Never use `jest.setSystemTime\\(\\)`',
   },
   '@ort/coding/no-await-as-logical-operand': {
     awaitAsAndOperand: 'Do not use `await` as operand of `&&`',
